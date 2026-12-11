@@ -10,12 +10,12 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# Jobs run on the course's runs-on runners (https://runs-on.com/).
+# Jobs run on GitHub-hosted runners (free for public repos).
 # Order: lint -> rspec -> cucumber. If one fails, the next one does not run.
 # scan_ruby runs next to lint so a security warning does not block the tests.
 jobs:
   scan_ruby:
-    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/env=testing/family=c7
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -33,7 +33,7 @@ jobs:
         run: bundle exec bundler-audit
 
   lint:
-    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/env=testing/family=c7
+    runs-on: ubuntu-latest
     env:
       RUBOCOP_CACHE_ROOT: tmp/rubocop
     steps:
@@ -60,7 +60,7 @@ jobs:
 
   rspec:
     needs: lint
-    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/env=testing/family=c7
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -83,7 +83,7 @@ jobs:
 
   cucumber:
     needs: rspec
-    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/env=testing/family=c7
+    runs-on: ubuntu-latest
 
     env:
       RAILS_ENV: test
