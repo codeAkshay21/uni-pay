@@ -1,8 +1,10 @@
 #!/bin/bash -e
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+# Before the server starts: create or migrate the database, then seed it
+# (campuses, plus demo accounts when SEED_DEMO_DATA=true). Seeds are safe to rerun.
+if [ "${@: -2:1}" == "-p" ] || [ "${@: -1:1}" == "server" ]; then
   ./bin/rails db:prepare
+  ./bin/rails db:seed
 fi
 
 exec "${@}"

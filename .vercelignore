@@ -1,0 +1,9 @@
+# Keep secrets, local data and course files out of the Vercel upload.
+.env*
+config/master.key
+storage/*
+!storage/.keep
+log/*
+tmp/*
+coverage
+docs/*.pdf

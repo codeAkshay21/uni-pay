@@ -27,6 +27,8 @@ production:
     <<: *default
     adapter: postgresql
     url: <%= ENV["DATABASE_URL"] %>
+    # Neon's pooled URL (PgBouncer) can't hold the session lock Rails takes around migrations.
+    advisory_locks: false
   cache:
     <<: *default
     database: storage/production_cache.sqlite3

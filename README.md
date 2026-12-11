@@ -13,6 +13,8 @@ Abu Dhabi) keeps its own students, events and shops apart, and admins can look a
 It started as our Team G2 project for CS-GY 6063 Software Engineering at NYU Tandon (Fall 2026).
 This repo is my copy, where I keep working on it as a personal project.
 
+**Live demo: https://uni-pay-mocha.vercel.app** (log in with any demo account below)
+
 ## What it does
 
 | Who | What they can do |
@@ -132,9 +134,34 @@ Admin list endpoints take `?campus=<id>` or `?campus=all`:
 curl -s "http://localhost:3000/api/v1/admin/users?campus=all" -H "Authorization: Bearer $TOKEN"
 ```
 
-## Deploy for free
+## Deploy
 
-The app runs on **Render's free web plan** with a **free Neon Postgres** database (Render's own
+### Vercel (the live demo)
+
+The live demo runs on Vercel as a Docker container, with a free Neon Postgres database
+connected through Vercel's Neon integration.
+
+```bash
+vercel link --project uni-pay
+```
+
+```bash
+vercel integration add neon --name uni-pay-db
+```
+
+Then set `SECRET_KEY_BASE` (any long random string), `PORT=8080`, `SEED_DEMO_DATA=true` and
+`APP_HOST` (your Vercel domain) with `vercel env add`, and deploy:
+
+```bash
+vercel deploy --prod --archive=tgz
+```
+
+On start, the container migrates and seeds the database (see `bin/docker-entrypoint`).
+Uploaded pictures live on the container's disk, so they don't survive a redeploy.
+
+### Render (another free option)
+
+It also runs on **Render's free web plan** with a **free Neon Postgres** database (Render's own
 free Postgres is deleted after 30 days, so Neon holds the data instead).
 
 1. Create a free project on [neon.tech](https://neon.tech) and copy its connection string.
