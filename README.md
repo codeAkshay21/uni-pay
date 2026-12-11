@@ -1,10 +1,10 @@
 # Uni Pay
 
-[![CI](https://github.com/Akshay-Yadav2/uni-pay/actions/workflows/ci.yml/badge.svg)](https://github.com/Akshay-Yadav2/uni-pay/actions/workflows/ci.yml)
+[![CI](https://github.com/codeAkshay21/uni-pay/actions/workflows/ci.yml/badge.svg)](https://github.com/codeAkshay21/uni-pay/actions/workflows/ci.yml)
 ![Ruby 3.4](https://img.shields.io/badge/Ruby-3.4-CC342D?logo=ruby&logoColor=white)
 ![Rails 8.1](https://img.shields.io/badge/Rails-8.1-D30001?logo=rubyonrails&logoColor=white)
 ![Postgres](https://img.shields.io/badge/Postgres-Neon-4169E1?logo=postgresql&logoColor=white)
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Akshay-Yadav2/uni-pay)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/codeAkshay21/uni-pay)
 
 A campus wallet for NYU students. Students earn credits at events, send them to friends,
 pay at campus shops and spend them on marketplace rewards. Each campus (Tandon, CAS, Stern,
@@ -25,7 +25,7 @@ This repo is my copy, where I keep working on it as a personal project.
 | **Admins** | Approve campus sign-ups, change roles and plans, set daily limits, read the audit log, and see every campus from one picker |
 
 The whole app is also a JSON API (`/api/v1`) with JWT and OAuth sign-in, documented in Swagger at
-[`/api-docs`](https://github.com/Akshay-Yadav2/uni-pay/blob/main/swagger/v1/swagger.yaml).
+[`/api-docs`](https://github.com/codeAkshay21/uni-pay/blob/main/swagger/v1/swagger.yaml).
 It installs as an app on phones and laptops (PWA).
 
 ## Built with
@@ -65,7 +65,7 @@ A few design choices I'm happy with:
 You need Ruby 3.4 and SQLite. No API keys are needed to try it.
 
 ```bash
-git clone https://github.com/Akshay-Yadav2/uni-pay.git
+git clone https://github.com/codeAkshay21/uni-pay.git
 ```
 
 ```bash
